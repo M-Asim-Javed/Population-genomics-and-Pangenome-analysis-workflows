@@ -14,7 +14,7 @@ java -jar /prg/trimmomatic/0.39/trimmomatic-0.39.jar PE -threads 20 path_to_dire
 
 ```bash
 bwa-mem2 index /path_to_reference_genome/genom#.fa
-bwa-mem2 mem -R "@RG\tID:sample_ID\tSM:sample_name\tPL:illumina" -t 15 /path_to_indexed_reference_genome/genome#.fa /path_to_trimmed_reads/output_sample#_forward_paired.fq /path_to_trimmed_reads/output_reverse_paired.fq > /path_to_output_mapping/sample#_mapping.sam
+bwa-mem2 mem -R "@RG\tID:sample_ID\tSM:sample_name\tPL:illumina" -t 15 /path/to/reference_genome/genome#.fa /path_to_trimmed_reads/output_sample#_forward_paired.fq /path_to_trimmed_reads/output_reverse_paired.fq > /path_to_output_mapping/sample#_mapping.sam
 
 # [-R = read group contains information such as the sample name, ID and platform].
 ```
@@ -54,12 +54,12 @@ samtools depth sample#_sorted_markdup.bam | awk '{sum+=$3} END { print "Average 
 
 samtools faidx referenc_genome_pb3A.fa
 
-bcftools mpileup --threads 30 -a AD,DP,SP,ADF,ADR -f /home/edelab/asim_work/reference_genome_pb3A/Pb3A_genomic.fna /data1/Asim_backup_files/Asim_Data/pb_international_batch/dk21975/dk21975_mapped_sorted.dd.bam -q 5 -d 20000 |bcftools call --threads 30 -m -G- --ploidy 1 -a GQ,GP -Oz -o dk21975_vcf.gz
+bcftools mpileup --threads 30 -a AD,DP,SP,ADF,ADR -f /path/to/reference_genome/reference_genomic.fna /path/to/samples_data sample#_mapped_sorted.dd.bam -q 5 -d 20000 |bcftools call --threads 30 -m -G- --ploidy 1 -a GQ,GP -Oz -o  sample#_vcf.gz
 
 
 # For multiple samples
 
-bcftools mpileup --threads 30 -a AD,DP,SP,ADF,ADR -f /home/edelab/asim_work/reference_genome_pb3A/Pb3A_genomic.fna -q 5 -d 20000 -b final_bam_files.txt | bcftools call --threads 30 -m -G- --ploidy 1 -a GQ,GP -Oz -o pb_2025_06_vcf.gz
+bcftools mpileup --threads 30 -a AD,DP,SP,ADF,ADR -f /path/to/reference_genome/reference_genomic.fna -q 5 -d 20000 -b final_bam_files.txt | bcftools call --threads 30 -m -G- --ploidy 1 -a GQ,GP -Oz -o pb_2025_06_vcf.gz
 
 
 ```
