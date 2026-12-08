@@ -67,9 +67,9 @@ END {
 # Mean dxy between cluster pairs
 
 echo "=== Mean dXY between clusters (pixy recommended) ==="
-awk 'NR>1 && $7!="NA" && $8!="NA" {
-    diffs[$1"_vs_"$2] += $7
-    comps[$1"_vs_"$2] += $8
+awk 'NR>1 && $8!="NA" && $9!="NA" {
+    diffs[$1"_vs_"$2] += $8
+    comps[$1"_vs_"$2] += $9
 }
 END {
     for (p in diffs)
